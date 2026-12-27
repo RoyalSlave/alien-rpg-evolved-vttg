@@ -2,20 +2,25 @@
   "id": "alien-rpg-evolved",
   "name": "ALIEN RPG: Evolved Edition (RU)",
   "version": "0.1.0",
-  "description": "Русская основа игровой системы ALIEN RPG: Evolved Edition для VTTG. Базовый интерфейс; правила будут добавлены после получения книги.",
+  "description": "Русская система ALIEN RPG: Evolved Edition для VTTG. Установка через опубликованные GitHub Releases.",
+  "authors": [
+    {
+      "name": "RoyalSlave",
+      "url": "https://github.com/RoyalSlave"
+    }
+  ],
   "compatibility": {
     "minimum": "0.9.954"
   },
-  "hostContract": {
-    "version": "2.9.0",
-    "client": [],
-    "server": []
-  },
+  "url": "https://github.com/RoyalSlave/alien-rpg-evolved-vttg",
+  "manifest": "https://github.com/RoyalSlave/alien-rpg-evolved-vttg/releases/latest/download/system.json",
+  "download": "https://github.com/RoyalSlave/alien-rpg-evolved-vttg/releases/latest/download/alien-rpg-evolved-vttg.zip",
+  "license": "https://github.com/RoyalSlave/alien-rpg-evolved-vttg",
+  "readme": "https://github.com/RoyalSlave/alien-rpg-evolved-vttg/blob/main/README_RU.md",
+  "bugs": "https://github.com/RoyalSlave/alien-rpg-evolved-vttg/issues",
+  "changelog": "https://github.com/RoyalSlave/alien-rpg-evolved-vttg/releases",
   "client": {
     "entry": "client.js",
-    "styles": [
-      "client.css"
-    ]
-  },
-  "download": "https://github.com/RoyalSlave/alien-rpg-evolved-vttg/archive/refs/heads/main.zip"
+    "styles": ["client.css"]
+  }
 }
