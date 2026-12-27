@@ -1,0 +1,20 @@
+{
+  "id": "alien-rpg-evolved",
+  "name": "ALIEN RPG: Evolved Edition (RU)",
+  "version": "0.1.0",
+  "description": "Русская основа игровой системы ALIEN RPG: Evolved Edition для VTTG. Базовый интерфейс; правила будут добавлены после получения книги.",
+  "compatibility": {
+    "minimum": "0.9.954"
+  },
+  "hostContract": {
+    "version": "2.9.0",
+    "client": [],
+    "server": []
+  },
+  "client": {
+    "entry": "client.js",
+    "styles": [
+      "client.css"
+    ]
+  }
+}
