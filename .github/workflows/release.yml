@@ -1,0 +1,61 @@
+name: Build and publish VTTG system
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Версия релиза, например 0.1.0"
+        required: true
+        default: "0.1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare release package
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cp client.js client.css dist/
+          cat > dist/system.json <<EOF
+          {
+            "id": "alien-rpg-evolved",
+            "name": "ALIEN RPG: Evolved Edition (RU)",
+            "version": "${VERSION}",
+            "description": "Русская система ALIEN RPG: Evolved Edition для VTTG. Текущая сборка содержит базовый интерфейс; механика уточняется по официальным материалам Evolved Edition.",
+            "authors": [
+              { "name": "RoyalSlave", "url": "https://github.com/RoyalSlave" }
+            ],
+            "compatibility": {
+              "minimum": "0.9.954"
+            },
+            "hostContract": {
+              "version": "2.9.0",
+              "client": [],
+              "server": []
+            },
+            "client": {
+              "entry": "client.js",
+              "styles": ["client.css"]
+            }
+          }
+          EOF
+          cd dist
+          zip -r "../alien-rpg-evolved-vttg.zip" .
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          gh release create "v${VERSION}" alien-rpg-evolved-vttg.zip dist/system.json \
+            --title "ALIEN RPG: Evolved Edition RU v${VERSION}" \
+            --notes "Установочная сборка системы для VTTG."
